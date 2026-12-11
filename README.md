@@ -1,5 +1,9 @@
 # Natural Language Analytics Warehouse
 
+[Rà soát và hướng đề án ngày 05/11/2026](docs/reports/2026-11-05/project-audit-and-research-direction.md) có backlog 8 tuần theo mẫu Excel, các điểm gọi Wren SDK, kiểm chứng Ollama mới và phương pháp chọn vấn đề nghiên cứu bằng baseline/phản ví dụ.
+
+[Tài liệu giao việc Sprint 1–2](docs/sprints/README.md) có 6 user stories/18 tasks, tiêu chí nghiệm thu, lệnh kiểm thử và link trực tiếp tới code, contract, UI và GitHub baseline.
+
 [Tài liệu làm chủ application](docs/application-deep-dive.md) giải thích kiến trúc FE/BE/Python, các chế độ model, core engine/SQL/CTE/top-N/grain, semantic layer, data pipelines, source SDK fork và cách lần theo code.
 
 [Báo cáo kiểm chứng source fork](docs/source-fork-runtime-usage.md) lần theo call site và file cụ thể đang dùng từ hai source snapshot, đồng thời chỉ rõ gợi ý câu hỏi nào không gọi AI/fork.

@@ -126,6 +126,64 @@ def test_native_worker_service_tokens_are_isolated_and_stable(tmp_path, monkeypa
     assert COMPOSE.environment(local / "file-service.env") == files
 
 
+def test_semantic_document_match_ignores_discovered_relationships():
+    desired = {
+        "semanticVersion": "1.0.0",
+        "schemaVersion": "chinook-1.4.5",
+        "timezone": "UTC",
+        "metrics": [],
+        "dimensions": [],
+        "businessRules": [],
+        "examples": [],
+        "relationships": [],
+    }
+    current = {
+        **desired,
+        "relationships": [{"from": {"table": "Invoice", "column": "CustomerId"}}],
+    }
+
+    assert COMPOSE.semantic_document_matches(current, desired)
+
+
+def test_semantic_document_match_preserves_fixture_relationships():
+    expected = {"from": {"table": "Invoice", "column": "CustomerId"}}
+    discovered = {"from": {"table": "Track", "column": "AlbumId"}}
+    desired = {
+        "semanticVersion": "1.0.0",
+        "schemaVersion": "chinook-1.4.5",
+        "timezone": "UTC",
+        "metrics": [],
+        "dimensions": [],
+        "businessRules": [],
+        "examples": [],
+        "relationships": [expected],
+    }
+
+    assert COMPOSE.semantic_document_matches(
+        {**desired, "relationships": [expected, discovered]}, desired
+    )
+    assert not COMPOSE.semantic_document_matches(
+        {**desired, "relationships": [discovered]}, desired
+    )
+
+
+def test_semantic_document_match_rejects_changed_owned_definitions():
+    desired = {
+        "semanticVersion": "1.0.0",
+        "schemaVersion": "chinook-1.4.5",
+        "timezone": "UTC",
+        "metrics": [],
+        "dimensions": [],
+        "businessRules": [],
+        "examples": [],
+        "relationships": [],
+    }
+
+    assert not COMPOSE.semantic_document_matches(
+        {**desired, "metrics": [{"name": "revenue"}]}, desired
+    )
+
+
 def test_inference_capacity_configuration_only_reaches_python(tmp_path, monkeypatch):
     local = configured_files(tmp_path, monkeypatch)
     monkeypatch.setenv("LLM_MAX_CONCURRENT_REQUESTS", "3")

@@ -296,6 +296,28 @@ def service_token() -> str:
     )["access_token"]
 
 
+def semantic_document_matches(current: dict, desired: dict) -> bool:
+    """Compare app-owned semantic definitions with the Chinook sample fixture."""
+    fields = (
+        "semanticVersion",
+        "schemaVersion",
+        "timezone",
+        "metrics",
+        "dimensions",
+        "businessRules",
+        "examples",
+    )
+    if any(current.get(field) != desired.get(field) for field in fields):
+        return False
+
+    # The API adds discovered physical foreign keys to the returned context. Keep those
+    # relationships and any existing additions; only require fixture relationships to exist.
+    current_relationships = current.get("relationships", [])
+    return all(
+        relationship in current_relationships for relationship in desired.get("relationships", [])
+    )
+
+
 def register_samples() -> None:
     token = service_token()
     existing = request(API + "/warehouses?pageSize=100", token=token)["items"]
@@ -356,6 +378,7 @@ def register_samples() -> None:
         ]
         if len(found) > 1:
             raise SystemExit("Multiple matching sample datasets; resolve them in the app.")
+        is_new_dataset = not found
         dataset = (
             found[0]
             if found
@@ -376,9 +399,13 @@ def register_samples() -> None:
             )
         )
         dataset_id = dataset["datasetId"]
-        request(
-            API + f"/datasets/{dataset_id}/semantic-model", token=token, body=semantic, method="PUT"
-        )
+        semantic_path = API + f"/datasets/{dataset_id}/semantic-model"
+        if is_new_dataset:
+            request(semantic_path, token=token, body=semantic, method="PUT")
+        else:
+            current_semantic = request(semantic_path, token=token)
+            if not semantic_document_matches(current_semantic, semantic):
+                request(semantic_path, token=token, body=semantic, method="PUT")
         registered.append({"engine": engine, "warehouseId": warehouse_id, "datasetId": dataset_id})
     settings = request(API + "/settings", token=token)
     request(

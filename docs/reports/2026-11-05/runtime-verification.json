@@ -1,0 +1,277 @@
+{
+  "verifiedAtUtc": "2026-11-05T14:23:22.113152+00:00",
+  "applicationBaseline": "b4732f15deaef7aad7a76c0b606597b35ffcd808",
+  "application": "http://127.0.0.1:4173",
+  "runtimeWorktree": "/Users/toanlamsaoduocc/.codex/worktrees/integration/text-to-sql",
+  "services": [
+    {
+      "name": "nla-chinook-frontend-1",
+      "status": "Up 16 minutes (healthy)"
+    },
+    {
+      "name": "nla-chinook-backend-1",
+      "status": "Up 16 minutes (healthy)"
+    },
+    {
+      "name": "nla-chinook-data-tool-runtime-1",
+      "status": "Up 16 minutes (healthy)"
+    },
+    {
+      "name": "nla-chinook-python-ai-1",
+      "status": "Up 16 minutes (healthy)"
+    },
+    {
+      "name": "nla-chinook-file-service-1",
+      "status": "Up 16 minutes (healthy)"
+    },
+    {
+      "name": "nla-auth-keycloak-1",
+      "status": "Up 18 minutes (healthy)"
+    },
+    {
+      "name": "nla-chinook-postgres-1",
+      "status": "Up 18 minutes (healthy)"
+    },
+    {
+      "name": "nla-chinook-mysql-1",
+      "status": "Up 18 minutes (healthy)"
+    },
+    {
+      "name": "nla-chinook-sqlserver-1",
+      "status": "Up 18 minutes (healthy)"
+    }
+  ],
+  "simpleQueries": {
+    "evidenceLocalPath": "/Users/toanlamsaoduocc/.codex/worktrees/integration/text-to-sql/.local/compose-app/restart-ai-smoke-20261105.json",
+    "startedAt": "2026-11-05T14:07:53.516178+00:00",
+    "finishedAt": "2026-11-05T14:08:58.796376+00:00",
+    "status": "PASS",
+    "mocked": false,
+    "mode": "API",
+    "onlineProviderTested": false,
+    "registryOrIngestionMutated": false,
+    "plannedCaseCount": 6,
+    "passed": 6,
+    "failed": 0,
+    "latencyMs": {
+      "median": 8355.5,
+      "p95": 22581,
+      "maximum": 22581
+    },
+    "model": "qwen3:4b",
+    "providerKind": "OLLAMA",
+    "cases": [
+      {
+        "engine": "POSTGRESQL",
+        "caseId": "album-count-paraphrase-vi",
+        "status": "PASS",
+        "queryStatus": "SUCCESS",
+        "errorCode": null,
+        "elapsedMs": 22581,
+        "queryId": "qry-3307c7d1-56cf-4868-9a50-0597e22250db",
+        "actualColumns": [
+          "record_count"
+        ],
+        "generatedSql": "SELECT COUNT(*) AS record_count FROM \"public\".album"
+      },
+      {
+        "engine": "POSTGRESQL",
+        "caseId": "album-count-typo-ascii",
+        "status": "PASS",
+        "queryStatus": "SUCCESS",
+        "errorCode": null,
+        "elapsedMs": 6509,
+        "queryId": "qry-6e63666d-ece7-4104-b560-36161c0042ed",
+        "actualColumns": [
+          "record_count"
+        ],
+        "generatedSql": "SELECT COUNT(*) AS record_count FROM \"public\".album"
+      },
+      {
+        "engine": "MYSQL",
+        "caseId": "album-count-paraphrase-vi",
+        "status": "PASS",
+        "queryStatus": "SUCCESS",
+        "errorCode": null,
+        "elapsedMs": 9816,
+        "queryId": "qry-6b0de8a2-0448-45a4-b1c2-28bc42a4d814",
+        "actualColumns": [
+          "record_count"
+        ],
+        "generatedSql": "SELECT COUNT(*) AS record_count FROM nla_chinook.`Album`"
+      },
+      {
+        "engine": "MYSQL",
+        "caseId": "album-count-typo-ascii",
+        "status": "PASS",
+        "queryStatus": "SUCCESS",
+        "errorCode": null,
+        "elapsedMs": 6015,
+        "queryId": "qry-d9af9559-a32f-4e16-b394-7b4cdeec449c",
+        "actualColumns": [
+          "record_count"
+        ],
+        "generatedSql": "SELECT COUNT(*) AS record_count FROM nla_chinook.`Album`"
+      },
+      {
+        "engine": "SQL_SERVER",
+        "caseId": "album-count-paraphrase-vi",
+        "status": "PASS",
+        "queryStatus": "SUCCESS",
+        "errorCode": null,
+        "elapsedMs": 10187,
+        "queryId": "qry-75fdc2f6-ef19-4798-b21b-2dff70da5fc0",
+        "actualColumns": [
+          "record_count"
+        ],
+        "generatedSql": "SELECT COUNT(*) AS record_count FROM dbo.[Album]"
+      },
+      {
+        "engine": "SQL_SERVER",
+        "caseId": "album-count-typo-ascii",
+        "status": "PASS",
+        "queryStatus": "SUCCESS",
+        "errorCode": null,
+        "elapsedMs": 6895,
+        "queryId": "qry-bec46ac2-7038-469a-88fa-71d157b4e83c",
+        "actualColumns": [
+          "record_count"
+        ],
+        "generatedSql": "SELECT COUNT(*) AS record_count FROM dbo.[Album]"
+      }
+    ]
+  },
+  "complexQueries": {
+    "evidenceLocalPath": "/Users/toanlamsaoduocc/.codex/worktrees/integration/text-to-sql/.local/compose-app/restart-ai-complex-20261105.json",
+    "startedAt": "2026-11-05T14:16:23.985479+00:00",
+    "finishedAt": "2026-11-05T14:19:13.187942+00:00",
+    "status": "FAIL",
+    "mocked": false,
+    "mode": "API",
+    "onlineProviderTested": false,
+    "registryOrIngestionMutated": false,
+    "plannedCaseCount": 6,
+    "passed": 1,
+    "failed": 5,
+    "latencyMs": {
+      "median": 24612.5,
+      "p95": 43802,
+      "maximum": 43802
+    },
+    "model": "qwen3:4b",
+    "providerKind": "OLLAMA",
+    "cases": [
+      {
+        "engine": "POSTGRESQL",
+        "caseId": "genre-track-count-join",
+        "status": "PASS",
+        "queryStatus": "SUCCESS",
+        "errorCode": null,
+        "elapsedMs": 15639,
+        "queryId": "qry-25132b02-18f1-40bb-b260-0a480ca350e3",
+        "actualColumns": [
+          "genre_name",
+          "track_count"
+        ],
+        "generatedSql": "SELECT \"genre\".\"name\" AS genre_name, COUNT(\"track\".\"track_id\") AS track_count FROM \"public\".genre AS \"genre\" JOIN \"public\".track AS \"track\" ON \"genre\".\"genre_id\" = \"track\".\"genre_id\" GROUP BY \"genre\".\"name\""
+      },
+      {
+        "engine": "POSTGRESQL",
+        "caseId": "top-three-track-quantity",
+        "status": "FAIL",
+        "queryStatus": "SUCCESS",
+        "errorCode": null,
+        "elapsedMs": 20660,
+        "queryId": "qry-a287721a-d9e7-4506-8563-dca5caf999da",
+        "actualColumns": [
+          "track_name",
+          "track_id",
+          "total_quantity"
+        ],
+        "generatedSql": "SELECT \"track\".\"name\" AS track_name, \"track\".\"track_id\" AS track_id, SUM(\"invoice_line\".\"quantity\") AS total_quantity FROM \"public\".invoice_line AS \"invoice_line\" JOIN \"public\".track AS \"track\" ON \"invoice_line\".\"track_id\" = \"track\".\"track_id\" GROUP BY \"track\".\"name\", \"track\".\"track_id\" ORDER BY \"total_quantity\" DESC, \"track_id\" ASC LIMIT 3"
+      },
+      {
+        "engine": "MYSQL",
+        "caseId": "genre-track-count-join",
+        "status": "FAIL",
+        "queryStatus": "QUERY_ERROR",
+        "errorCode": "LLM_ERROR",
+        "elapsedMs": 20345,
+        "queryId": "qry-20e5c937-aaa0-4237-ae8f-f8478a49f6e1",
+        "actualColumns": [],
+        "generatedSql": null
+      },
+      {
+        "engine": "MYSQL",
+        "caseId": "top-three-track-quantity",
+        "status": "FAIL",
+        "queryStatus": "QUERY_ERROR",
+        "errorCode": "LLM_ERROR",
+        "elapsedMs": 28565,
+        "queryId": "qry-99affb60-073b-47b2-b502-f41d56415b80",
+        "actualColumns": [],
+        "generatedSql": null
+      },
+      {
+        "engine": "SQL_SERVER",
+        "caseId": "genre-track-count-join",
+        "status": "FAIL",
+        "queryStatus": "QUERY_ERROR",
+        "errorCode": "LLM_ERROR",
+        "elapsedMs": 38716,
+        "queryId": "qry-a74dc204-76be-4cb6-9a05-09aab3637ac8",
+        "actualColumns": [],
+        "generatedSql": null
+      },
+      {
+        "engine": "SQL_SERVER",
+        "caseId": "top-three-track-quantity",
+        "status": "FAIL",
+        "queryStatus": "SUCCESS",
+        "errorCode": null,
+        "elapsedMs": 43802,
+        "queryId": "qry-46b9ee8d-97b5-4211-af90-7df6024d66e8",
+        "actualColumns": [
+          "track_name",
+          "total_quantity",
+          "track_id"
+        ],
+        "generatedSql": "SELECT TOP 3 [t].[Name] AS track_name, SUM([il].[Quantity]) AS total_quantity, [t].[TrackId] AS track_id FROM dbo.[Track] AS [t] JOIN dbo.[InvoiceLine] AS [il] ON [t].[TrackId] = [il].[TrackId] GROUP BY [t].[Name], [t].[TrackId] ORDER BY [total_quantity] DESC, [track_id] ASC"
+      }
+    ]
+  },
+  "browserSmoke": {
+    "mocked": false,
+    "onlineProviderTested": false,
+    "checks": [
+      {
+        "name": "Actual OIDC login and query workspace",
+        "status": "PASS"
+      },
+      {
+        "name": "Actual UI query via Ollama and PostgreSQL returns 347 albums",
+        "status": "PASS"
+      },
+      {
+        "name": "Settings and model admin visible; no key viewed or edited",
+        "status": "PASS"
+      }
+    ],
+    "errors": [],
+    "query": {
+      "queryId": "qry-ce007d14-f9e9-4f34-83d8-68fe5dc3327f",
+      "model": "qwen3:4b",
+      "status": "SUCCESS",
+      "result": 347
+    },
+    "status": "PASS",
+    "video": "/Users/toanlamsaoduocc/.codex/worktrees/integration/text-to-sql/.local/compose-app/startup-browser-20261105-visual/page@0e6749b31f524f116ba48af93adf70c3.webm"
+  },
+  "notes": [
+    "No application algorithm change in this documentation/startup task.",
+    "No online inference; no provider keys exported or edited.",
+    "Browser initial harness role-key error was fixed and rerun; original failed report retained privately.",
+    "Smoke tests do not establish full AI accuracy, security, localization, visual or production acceptance.",
+    "Application test suites reported on 2026-10-22 were not fully rerun on 2026-11-05."
+  ]
+}
